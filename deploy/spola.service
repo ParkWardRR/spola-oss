@@ -1,0 +1,49 @@
+[Unit]
+Description=spola — link shortener and file sharer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=spola
+Group=spola
+EnvironmentFile=-/etc/spola/env
+
+ExecStart=/usr/local/bin/spola \
+  --listen 127.0.0.1:8090 \
+  --tailnet-port 8091 \
+  --state-dir /var/lib/spola \
+  --rp-id spola.example.com \
+  --origins https://spola.example.com
+
+Restart=always
+RestartSec=10s
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+ReadWritePaths=/var/lib/spola
+ReadWritePaths=/var/lib/node_exporter/textfile
+
+MemoryMax=128M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target
